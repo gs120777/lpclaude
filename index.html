@@ -1,1 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article Landing Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #333;
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+        }
+
+        /* Article Styles */
+        article {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .article-header {
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 36px;
+            line-height: 1.3;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .article-meta {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .article-meta span {
+            margin-right: 15px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .article-content p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        h3 {
+            font-size: 22px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .content-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        /* List Styles */
+        .article-content ul {
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+
+        .article-content li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background-color: #f0f7ff;
+            border-left: 4px solid #4a90e2;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+
+        .highlight-box p {
+            margin-bottom: 10px;
+        }
+
+        /* Quote/Callout */
+        .callout {
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+            font-style: italic;
+        }
+
+        /* Sidebar Styles */
+        aside {
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+        }
+
+        .sidebar-widget {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-widget h3 {
+            font-size: 18px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .cta-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #45a049;
+        }
+
+        .product-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 10px 0;
+        }
+
+        /* Social Share */
+        .social-share {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-btn {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            aside {
+                position: static;
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background-color: #fff;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            article {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            h3 {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            article {
+                padding: 20px;
+            }
+
+            .header-container {
+                padding: 0 15px;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">Your Brand</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Main Article Content -->
+        <article>
+            <div class="article-header">
+                <h1>Why thousands of Americans swear by this toilet bowl cleaner by a California man</h1>
+                <div class="article-meta">
+                    <span>📅 January 10, 2026</span>
+                    <span>👤 By Editorial Team</span>
+                    <span>⏱️ 5 min read</span>
+                </div>
+            </div>
+
+            <img src="https://via.placeholder.com/800x450/8B4513/ffffff?text=Hero+Image" alt="Hero Image" class="hero-image">
+
+            <div class="article-content">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+
+                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+
+                <h2>The main problem most people face</h2>
+                <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+
+                <img src="https://via.placeholder.com/800x450/4CAF50/ffffff?text=Content+Image+1" alt="Content Image" class="content-image">
+
+                <h3>Key benefits you should know about</h3>
+                <ul>
+                    <li>Easy to use and requires minimal effort</li>
+                    <li>Works effectively on tough stains and buildup</li>
+                    <li>Safe for all types of plumbing systems</li>
+                    <li>Eco-friendly and non-toxic formula</li>
+                    <li>Long-lasting results with regular use</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <p><strong>Important Note:</strong> This product has been tested by thousands of satisfied customers and has received excellent reviews for its effectiveness and ease of use.</p>
+                </div>
+
+                <h2>This is probably where it began (Interview story)</h2>
+                <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+
+                <img src="https://via.placeholder.com/800x450/2196F3/ffffff?text=Interview+Photo" alt="Interview" class="content-image">
+
+                <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p>
+
+                <h2>How exactly does it work?</h2>
+                <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.</p>
+
+                <img src="https://via.placeholder.com/800x600/9C27B0/ffffff?text=Product+Comparison" alt="Product Comparison" class="content-image">
+
+                <h3>Step-by-step process</h3>
+                <ul>
+                    <li>Remove the product from packaging</li>
+                    <li>Apply directly to the affected area</li>
+                    <li>Let it sit for the recommended time</li>
+                    <li>Scrub gently if needed</li>
+                    <li>Flush or rinse thoroughly</li>
+                    <li>Enjoy the results</li>
+                </ul>
+
+                <div class="callout">
+                    <p>"This has completely transformed the way I approach cleaning. I never thought it could be this easy and effective!" - Sarah M., Customer Review</p>
+                </div>
+
+                <h2>Where can you find it?</h2>
+                <p>Similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio.</p>
+
+                <img src="https://via.placeholder.com/800x450/FF5722/ffffff?text=Product+In+Use" alt="Product in use" class="content-image">
+
+                <h3>Special offer available now</h3>
+                <p>Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus.</p>
+
+                <div class="highlight-box">
+                    <p><strong>Limited Time Offer:</strong> Get 20% off your first order when you purchase today. Plus free shipping on orders over $50!</p>
+                </div>
+
+                <h2>How can you be sure it's keeping up the environment?</h2>
+                <p>Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae.</p>
+
+                <ul>
+                    <li>Made from biodegradable ingredients</li>
+                    <li>No harsh chemicals or toxins</li>
+                    <li>Recyclable packaging</li>
+                    <li>Cruelty-free and not tested on animals</li>
+                    <li>Sustainable manufacturing process</li>
+                </ul>
+
+                <h2>Final thoughts</h2>
+                <p>Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.</p>
+
+                <img src="https://via.placeholder.com/800x450/607D8B/ffffff?text=Before+and+After" alt="Before and After" class="content-image">
+
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Don't miss out on this opportunity to transform your cleaning routine!</p>
+            </div>
+        </article>
+
+        <!-- Sidebar -->
+        <aside>
+            <div class="sidebar-widget">
+                <img src="https://via.placeholder.com/300x300/4CAF50/ffffff?text=Product+Image" alt="Product" class="product-image">
+                <h3>Premium Cleaning Solution</h3>
+                <p class="price">$29.99</p>
+                <p>Transform your cleaning routine with our revolutionary formula.</p>
+                <a href="#" class="cta-button">Buy Now</a>
+                <div class="social-share">
+                    <a href="#" class="social-btn">📘 Share</a>
+                    <a href="#" class="social-btn">🐦 Tweet</a>
+                </div>
+            </div>
+
+            <div class="sidebar-widget">
+                <h3>Why Choose Us?</h3>
+                <ul>
+                    <li>30-day money-back guarantee</li>
+                    <li>Free shipping on orders over $50</li>
+                    <li>24/7 customer support</li>
+                    <li>Eco-friendly formula</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-widget">
+                <h3>Customer Rating</h3>
+                <p style="font-size: 24px; color: #FFD700;">★★★★★</p>
+                <p>4.8 out of 5 stars</p>
+                <p style="font-size: 14px; color: #666;">Based on 2,847 reviews</p>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Your Brand. All rights reserved.</p>
+        <p style="margin-top: 10px; font-size: 14px;">
+            <a href="#" style="color: #fff; margin: 0 10px;">Privacy Policy</a> |
+            <a href="#" style="color: #fff; margin: 0 10px;">Terms of Service</a> |
+            <a href="#" style="color: #fff; margin: 0 10px;">Contact Us</a>
+        </p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navMenu = document.getElementById('navMenu');
+            const menuToggle = document.querySelector('.menu-toggle');
+
+            if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
